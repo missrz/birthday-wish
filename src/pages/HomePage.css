@@ -1,0 +1,243 @@
+/* General Reset */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+  background-color: #000;
+}
+
+/* Countdown Page */
+.countdown-page {
+  background: radial-gradient(circle at center, #1a0000 0%, #000 90%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.count-text {
+  font-size: 160px;
+  font-weight: 900;
+  color: #000; 
+  letter-spacing: 6px;
+  text-align: center;
+  position: relative;
+  text-shadow:
+    0 1px 0 #1eb6e9,
+    0 2px 0 #1eb6e9,
+    0 3px 0 #1eb6e9,
+    0 4px 0 #1eb6e9,
+    0 5px 0 #1eb6e9,
+    0 6px 0 #1eb6e9,
+    0 7px 0 #1eb6e9,
+    0 8px 15px rgb(249, 119, 173),
+    0 0 25px  rgb(249, 119, 173),
+    0 0 60px rgba(19, 34, 202, 0.817);
+}
+
+.count-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  color: rgba(255, 100, 120, 0.2);
+  z-index: -1;
+  filter: blur(2px);
+}
+
+/* Birthday Page */
+.birthday-page {
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-color: #000;
+}
+
+.fade-in {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bunny Image */
+.bunny-static {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 25px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffcce7, #b5eaff, #d4caff, #f5e4ff);
+  background-clip: padding-box;
+  box-shadow: 0 0 30px rgba(255, 220, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+.bunny-static:hover {
+  box-shadow: 0 0 40px rgba(255, 210, 255, 0.8),
+              0 0 80px rgba(200, 250, 255, 0.4);
+}
+
+/* Gradient Text */
+.gradient-text {
+  font-size: 42px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #000;
+  text-shadow:
+    0 1px 0 #1eb6e9,
+    0 2px 0 #1eb6e9,
+    0 3px 0 #1eb6e9,
+    0 4px 0 #1eb6e9,
+    0 5px 0 #1eb6e9,
+    0 6px 0 #1eb6e9,
+    0 7px 0 #1eb6e9,
+    0 8px 15px rgb(249, 119, 173),
+    0 0 25px rgb(249, 119, 173),
+    0 0 60px rgba(19, 34, 202, 0.817);
+  animation: shimmer 3s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  0% {
+    text-shadow:
+      0 1px 0 #1eb6e9,
+      0 2px 0 #1eb6e9,
+      0 3px 0 #1eb6e9,
+      0 4px 0 #1eb6e9,
+      0 5px 0 #1eb6e9,
+      0 6px 0 #1eb6e9,
+      0 7px 0 #1eb6e9,
+      0 8px 15px rgb(249, 119, 173),
+      0 0 25px rgb(249, 119, 173),
+      0 0 60px rgba(19, 34, 202, 0.817);
+    transform: translateY(0px);
+  }
+  50% {
+    text-shadow:
+      0 2px 0 #ff5fc0,
+      0 3px 0 #ff5fc0,
+      0 4px 10px #1eb6e9,
+      0 0 30px #1eb6e9,
+      0 0 60px rgb(249, 119, 173);
+    transform: translateY(-3px);
+  }
+  100% {
+    text-shadow:
+      0 1px 0 #1eb6e9,
+      0 2px 0 #1eb6e9,
+      0 3px 0 #1eb6e9,
+      0 4px 0 #1eb6e9,
+      0 5px 0 #1eb6e9,
+      0 6px 0 #1eb6e9,
+      0 7px 0 #1eb6e9,
+      0 8px 15px rgb(249, 119, 173),
+      0 0 25px rgb(249, 119, 173),
+      0 0 60px rgba(19, 34, 202, 0.817);
+    transform: translateY(0px);
+  }
+}
+
+.gradient-text:hover {
+  transform: scale(1.08);
+  transition: all 0.4s ease;
+}
+
+/* Buttons */
+.cute-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid transparent;
+  border-radius: 35px;
+  padding: 14px 36px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  top: 50px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  background-image: linear-gradient(135deg, #ffcce7, #b5eaff, #d4caff, #f5e4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+}
+
+.cute-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 35px;
+  padding: 2px;
+  background: linear-gradient(135deg, #ff69b4, #ffcce7, #d4caff, #b5eaff);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.4s ease, box-shadow 0.4s ease;
+  animation: sparkle 2s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 182, 193, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(255, 105, 180, 0.6); }
+}
+
+.cute-button:hover::before {
+  opacity: 1;
+  box-shadow: 0 0 30px 8px rgba(255, 182, 193, 0.7),
+              0 0 40px 12px rgba(255, 105, 180, 0.5);
+}
+
+.cute-button:hover {
+  transform: scale(1.08);
+  text-shadow: 0 0 25px rgba(255, 182, 193, 0.8),
+               0 0 40px rgba(255, 192, 203, 0.6);
+}
+
+/* Birthday Card */
+.birthday-card {
+  position: relative; /* Add this */
+  width: 500px;
+  height: auto; /* Let height adjust */
+  background: linear-gradient(135deg, #ffcce7, #b5eaff);
+  padding: 32px 25px;
+  border-radius: 20px;
+  margin: 5px auto;
+  color: #090808;
+  font-weight: 600;
+  box-shadow: 0 0 30px rgba(255, 182, 193, 0.4);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.birthday-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(255, 182, 193, 0.6);
+}
+.cute-button2 {
+  position: absolute; /* relative to .birthday-card now */
+  bottom: -80px;       /* 20px from bottom of card */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;        /* Make sure it’s on top */
+  padding: 14px 36px;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 35px;
+  cursor: pointer;
+  background-image: linear-gradient(135deg, #ffcce7, #b5eaff, #d4caff, #f5e4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+}
