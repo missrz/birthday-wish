@@ -26,7 +26,7 @@ export default function App() {
         {/* Home Page - Protected */}
         <Route
           path="/"
-          element={isLoggedIn ? <HomePage /> : <Navigate to="/login" replace />}
+          element={isLoggedIn ? <HomePage /> : <LoginPage setIsLoggedIn={setIsLoggedIn} />}
         />
 
         {/* Other pages */}
